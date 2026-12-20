@@ -9,19 +9,19 @@ class DefaultFirebaseOptions {
   static bool get isConfigured => !web.apiKey.startsWith('ISI_');
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'ISI_WEB_API_KEY',
-    appId: 'ISI_WEB_APP_ID',
-    messagingSenderId: 'ISI_SENDER_ID',
-    projectId: 'ISI_PROJECT_ID',
-    authDomain: 'ISI_PROJECT_ID.firebaseapp.com',
-    storageBucket: 'ISI_PROJECT_ID.appspot.com',
+    apiKey: 'AIzaSyBDDtK4dTkvE--35OTC-cBBNJyXeuPITe8',
+    appId: '1:63619326266:web:9bc4eb398416fdf79af003',
+    messagingSenderId: '63619326266',
+    projectId: 'sikatt',
+    authDomain: 'sikatt.firebaseapp.com',
+    storageBucket: 'sikatt.firebasestorage.app',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'ISI_ANDROID_API_KEY',
-    appId: 'ISI_ANDROID_APP_ID',
-    messagingSenderId: 'ISI_SENDER_ID',
-    projectId: 'ISI_PROJECT_ID',
-    storageBucket: 'ISI_PROJECT_ID.appspot.com',
+    apiKey: 'AIzaSyBDDtK4dTkvE--35OTC-cBBNJyXeuPITe8',
+    appId: 'com.android.application',
+    messagingSenderId: '63619326266',
+    projectId: 'sikatt',
+    storageBucket: 'sikatt.firebasestorage.app',
   );
 }
