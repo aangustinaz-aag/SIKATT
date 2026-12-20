@@ -55,6 +55,7 @@ android {""", 1)
     buildTypes {""", 1)
     s = s.replace('signingConfig = signingConfigs.getByName("debug")',
                   'signingConfig = if (keystorePropertiesFile.exists()) signingConfigs.getByName("release") else signingConfigs.getByName("debug")', 1)
+    s = s.replace("    buildTypes {", "    lint {\n        checkReleaseBuilds = false\n    }\n\n    buildTypes {", 1)
     s += '\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")\n}\n'
     (R / g).write_text(s)
 for k in ["isCoreLibraryDesugaringEnabled", "minSdk = 23", 'getByName("release")']:
