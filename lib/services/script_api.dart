@@ -27,7 +27,8 @@ class ScriptApi {
     http.Response res;
     if (kIsWeb) {
       // Browser mengikuti redirect Apps Script dengan sendirinya.
-      res = await http.post(uri, headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: payload);
+      res = await http.post(uri, headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: payload)
+          .timeout(const Duration(seconds: 90));
     } else {
       // Apps Script membalas POST dengan 302; hasilnya diambil dengan GET ke alamat tujuan.
       final client = http.Client();
@@ -36,10 +37,10 @@ class ScriptApi {
           ..followRedirects = false
           ..headers['Content-Type'] = 'text/plain;charset=utf-8'
           ..body = payload;
-        final streamed = await client.send(req);
+        final streamed = await client.send(req).timeout(const Duration(seconds: 90));
         res = await http.Response.fromStream(streamed);
         if (res.statusCode >= 300 && res.statusCode < 400 && res.headers['location'] != null) {
-          res = await client.get(Uri.parse(res.headers['location']!));
+          res = await client.get(Uri.parse(res.headers['location']!)).timeout(const Duration(seconds: 60));
         }
       } finally {
         client.close();
