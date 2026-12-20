@@ -26,6 +26,7 @@ jobs:
         run: |
           flutter create --project-name sikatt --org id.sikatt --platforms=android,web .
           python3 tool/patch_platforms.py
+          rm -rf test
       - name: Keystore rilis
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}

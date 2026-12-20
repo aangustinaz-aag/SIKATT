@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:excel/excel.dart' hide NumberFormat;
+import 'package:excel/excel.dart';
 import 'package:intl/intl.dart';
 
 import '../models.dart';
