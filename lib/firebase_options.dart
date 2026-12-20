@@ -19,7 +19,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyBDDtK4dTkvE--35OTC-cBBNJyXeuPITe8',
-    appId: 'com.android.application',
+    appId: '1:63619326266:android:6174c3b156bbc9be9af003',
     messagingSenderId: '63619326266',
     projectId: 'sikatt',
     storageBucket: 'sikatt.firebasestorage.app',
