@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function meDoc() { return /databases/$(db)/documents/users/$(request.auth.uid); }
+    function me() { return get(meDoc()).data; }
+    function active() { return signedIn() && exists(meDoc()) && me().aktif == true; }
+    function isAdmin() { return active() && me().role == 'admin'; }
+    function canInput() { return active() && me().role in ['admin', 'penilai']; }
+    function hasEstate(e) { return isAdmin() || (active() && e in me().estates); }
+
+    match /users/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['nama', 'pilihEstates', 'pilihAfdelings', 'wajibGantiPassword']));
+    }
+
+    match /master/{doc} {
+      allow read: if active();
+      allow write: if isAdmin();
+    }
+
+    match /inspections/{id} {
+      allow read: if hasEstate(resource.data.estate);
+      allow create: if canInput() && hasEstate(request.resource.data.estate)
+        && request.resource.data.petugasUid == request.auth.uid;
+      allow update: if isAdmin() || (canInput()
+        && resource.data.petugasUid == request.auth.uid
+        && request.time < resource.data.dibuat + duration.value(48, 'h')
+        && hasEstate(request.resource.data.estate));
+      allow delete: if isAdmin();
+    }
+
+    match /followups/{id} {
+      allow read: if hasEstate(resource.data.estate);
+      allow create, update: if canInput() && hasEstate(request.resource.data.estate);
+      allow delete: if isAdmin() || (canInput() && hasEstate(resource.data.estate));
+    }
+  }
+}
